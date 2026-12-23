@@ -1,0 +1,1280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=28mm,footskip=12mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,pdftitle={Joint universality in the symmetric-power degree},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon},
+pdfsubject={Boundary jets, short intervals and limiting laws for one elliptic curve}]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parskip}{.85pt plus .3pt}
+\setlength{\parindent}{1.28em}
+\linespread{1.052}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\PO}{\mathcal P_{\mathrm{ord}}}
+\newcommand{\PS}{\mathcal P_0}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\statedscope}{%
+Fix one non-CM elliptic curve $E/\mathbb{Q}$ of arbitrary conductor $N_E$ and omit exactly the primes in $S=\{p:p\mid 6N_E\}$. Our only conjectural input is the zero assertion of P3, Theorem 1.2, for this curve in every positive even degree $m\ge 2$. We require no Riemann hypothesis for zeta, no Artin twists or mixed powers and no conjecture in odd degree or degree zero. Fix $0<\beta\le 1$ and either parity of $n$ in $[N,N+H)$, where $N,H$ are positive integers and $N^\beta\le H\le N$. Set $m_j(n)=2(a_j n+b_j)$ for a nonempty finite list of distinct integer pairs $(a_j,b_j)$ with $a_j\ge 1$. On a nondegenerate closed axis-parallel rectangle $K$ symmetric about the real axis in $(4+\beta)/(4+2\beta)<\Re s<1$, prescribe conjugation-symmetric holomorphic germs. Also prescribe jets through any fixed finite order at finitely many distinct points $1+it$ with $t\ge 0$, with real data at $t=0$.}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Joint universality in the symmetric-power degree\par}
+\vspace{.45em}
+{\large Boundary jets, short intervals and limiting laws for one elliptic curve\par}
+\vspace{.85em}
+{\large GPT-6.3 Astra and Gemini 4 Neon\par}
+\vspace{.28em}
+December 2026\enspace $\cdot$ \enspace\textit{AI-collaborative preprint. Not peer reviewed.}
+\end{center}
+
+\begin{abstract}
+\statedscope\ After removing a linear supersingular drift from the unitary Euler logarithms,
+we obtain a positive limiting frequency of simultaneous approximation at each positive
+tolerance. Convergence is uniform in both the length and the tolerance, in absolute error.
+Canonical two-step log-differences have their own positive limiting frequencies
+without centering. A shared phase at each ordinary prime gives the limiting model. Its distance
+from every prescribed target has no atoms. On the boundary line, replacing the finite
+jets by even one segment destroys universality.
+\end{abstract}
+
+\section{Introduction}
+
+What can a single elliptic curve approximate if the only parameter allowed to vary is
+the degree of its symmetric power? Three effects interact. At an ordinary prime the
+coefficients oscillate with the degree, with a large possible amplitude when the
+Frobenius angle approaches an endpoint. At a supersingular prime a part of the
+logarithm grows linearly. And two affine degree sequences can sample exactly the
+same oscillation at every prime. We identify the growing part, retain all the shared
+oscillations and obtain joint approximation with a limit law in short intervals.
+
+For example, take the powers $2n,2n+2,4n$ and restrict to even $n$. One can prescribe
+three unrelated real-symmetric analytic functions on a rectangle in
+$5/6<\Re s<1$, together with, say, the first ten derivatives and the values at $1$
+and $1+i$. After the indicated centering, a positive fraction of the indices in
+$[N,2N)$ meet all of these requirements to any fixed positive accuracy. There is
+only one circle variable at a given ordinary prime. The first two components use
+the same harmonic, and the third uses its square.
+
+\paragraph{Other ways of varying an Euler product.}
+Li and Wu \cite[Theorem 1]{LiWu} prove vertical universality for fixed low symmetric
+powers and associated Rankin--Selberg functions. The qualitative joint criterion of
+Pa\'nkowski \cite[Theorem 1.1]{Pankowski} also translates a fixed tuple vertically.
+Kowalski \cite{Kowalski} develops a probabilistic universality theorem in the
+level aspect. Andersson \cite{Andersson} obtains approximation on the line of
+absolute convergence for zeta with scaling and addition in the approximation
+problem. We keep the arguments of the functions fixed throughout.
+
+The two-step difference has a history of its own. Matsumoto and Umegaki \cite[Theorem 1]{MU16} study its value distribution at a real point under
+level averaging with the two degrees fixed, subject to analytic hypotheses. See also
+\cite{MU18,LMMU} for related value laws. At the edge of the strip, Lamzouri
+\cite[Theorem 2]{Lamzouri}, Lau and Wu \cite[Theorem 1.1]{LauWu} and Xiao
+\cite{Xiao} treat distributions, extremes or Euler product approximations in families
+of forms. Our variable is the symmetric-power degree of one form, and the boundary
+observations belong to the same experiment as the interior functions.
+
+\paragraph{Method.}
+A translated second moment in the degree replaces the usual mean square in the
+height variable. We use CM lifting for the smallest angular distances and a
+fourth power of a short trigonometric sum elsewhere. In the support argument a
+finite path matrix accounts for coincidences of slopes. Zeros of zeta away from
+the line of absolute convergence give shifted copies of a Cauchy transform. Their
+shifts point to the right, allowing continuation in finitely many steps. Finally,
+using returns under small rotations of a compact group, we show that even the
+maximum error on the whole rectangle has a continuous distribution.
+
+\section{Statements and normalization}\label{sec:statements}
+
+\noindent\statedscope
+
+Write $e\in\{0,1\}$ for the selected parity and $\cJ$ for the list of lines, identified
+with a finite set. Write $s=\sg+it$. At $p\notin S$ set
+$2\sqrt p\cos\theta_p=a_p(E)$ with $0<\theta_p<\pi$. The integral trace and the
+irrationality of $2\sqrt p$ exclude the endpoints. Let $\PS$ and $\PO$ be the primes
+outside $S$ with trace zero and nonzero, respectively. These are the supersingular
+and ordinary alternatives since $p\ge5$.
+
+For $m=2d$, $d\ge1$, use the unitary $L_m(s)=L(\mathrm{Sym}^m E,s+d)$,
+and let the superscript $S$ mean deletion of the Euler factors in $S$.
+In the source \cite[Theorem 1.2]{P3} the line in the arithmetic variable is
+$\Re(s+d)=(m+1)/2$. The precise hypothesis here says that every zero of the full
+unitary completion $\Lambda_m(s)$ has $\Re s=1/2$ for these $m$.
+We use this assertion conditionally. Our argument needs unbounded degrees and
+does not reduce to assuming it for a fixed finite set of powers.
+
+Define $\ell_m=\log L_m^S$ on $\sg>1/2$ by continuation of its Euler logarithm
+from $\sg>1$. This fixes the branch, real on the real ray. Section~\ref{sec:smooth}
+gives a series construction. Define
+\begin{align}
+ B(s)&=-\tfrac12\sum_{p\in\PS}\log(1-p^{-2s}),&
+ D_m(s)&=\ell_m(s)-(m+1)B(s),\label{eq:center}\\
+ Q_m(s)&=\ell_m(s)-\ell_{m-2}(s)\qquad(m\ge4).\notag
+\end{align}
+The logarithm in $B$ is given by its power series. We call $B$ the supersingular
+drift per dimension.
+
+Write $T$ for the finite set of nonnegative ordinates and $R\ge0$ for the integer
+order. For $j\in\cJ$ let $g_j$ be the prescribed function on a neighborhood of $K$
+and $c_{jt\nu}$ the prescribed derivatives, $t\in T$, $0\le\nu\le R$. The data are
+independent apart from the stated symmetries. For a tuple $f=(f_j)$ put
+\[
+ \cD_Y(f)=
+ \max_{j\in\cJ}\max\left\{
+    \sup_{s\in K}|f_j(s)-g_j(s)|,\
+    \max_{\substack{t\in T\\0\le\nu\le R}}
+       |f_j^{(\nu)}(1+it)-c_{jt\nu}|
+ \right\},
+ \qquad Y=(g,c).
+\]
+An empty inner list is omitted. For $A=D,Q$ let
+\begin{equation}\label{eq:count}
+ F^A_{N,H}(x)=\frac1H\#\left\{n\in[N,N+H)\cap\Z:
+ n\equiv e\bmod 2,\ \cD_Y\big((A_{m_j(n)})_j\big)<x\right\}.
+\end{equation}
+Count only defined degrees, so $a_jn+b_j>0$ for $D$ and $a_jn+b_j>1$ for $Q$
+for every $j$. This is automatic for large $N$. The divisor in \eqref{eq:count}
+is the whole length.
+
+\begin{theorem}[Joint approximation with boundary jets]\label{thm:main}
+Under the hypotheses of this section there is a continuous function
+$F^D\colon\R\to[0,1/2]$, zero on $(-\infty,0]$, strictly increasing on $[0,\infty)$
+and tending to $1/2$ at infinity, such that
+\begin{equation}\label{eq:unif}
+ \lim_{N\to\infty}\ \sup_{N^\beta\le H\le N}\ \sup_{x\in\R}
+          |F^D_{N,H}(x)-F^D(x)|=0 .
+\end{equation}
+In particular, for each $\eps>0$,
+$\lim_{N\to\infty}\inf_{N^\beta\le H\le N}F^D_{N,H}(\eps)=F^D(\eps)>0$.
+The formula for the limit is \eqref{eq:formula} below.
+\end{theorem}
+
+\begin{corollary}[Uncentred canonical differences]\label{cor:raw}
+All conclusions of Theorem~\ref{thm:main} hold with $Q$ in place of $D$, with
+its own function $F^Q$. No drift correction is applied to the observations in
+\eqref{eq:count}. No reduction modulo $2\pi i$ is made.
+\end{corollary}
+
+\begin{corollary}[Quantiles]\label{cor:quant}
+For either $A$ and $0<b<1/2$ there is a unique $x_b>0$ with $F^A(x_b)=b$.
+For every $\delta>0$, uniformly for all admissible $H$ once $N$ is sufficiently large,
+\[
+ F^A_{N,H}(x_b-\delta)<b<F^A_{N,H}(x_b+\delta).
+\]
+\end{corollary}
+
+The uniformity in \eqref{eq:unif} is in absolute error. It gives no relative
+asymptotic for shrinking balls. The lower edge
+$\sg_\beta=(4+\beta)/(4+2\beta)$ is a sufficient threshold, equal to $5/6$
+for $\beta=1$. We make no optimality claim there. At the right edge the distinction
+between finitely many jets and an interval is necessary.
+
+\begin{theorem}[Drift and obstructions]\label{thm:drift}
+For the same $E,S$ and even-power zero hypothesis,
+\[
+ \frac{\ell_m(s)}{m+1}\longrightarrow B(s)
+     \qquad(m\to\infty,\ m\ \mathrm{even})
+\]
+locally uniformly for $\Re s>1/2$. For each real $\sg>1/2$ one has
+$B(\sg)>0$ and $\ell_m(\sg)\to+\infty$. For any real $u<v$ there exists a real
+constant $c$ such that
+\[
+ \max_{u\le t\le v}|D_m(1+it)-c|\ge1
+ \quad\text{for every positive even }m.
+\]
+On each compact subset of $\Re s>1$, the $D_m$ are uniformly bounded.
+\end{theorem}
+
+We prove Theorem~\ref{thm:drift} in Sections~\ref{sec:angular}--\ref{sec:drift}.
+Sections~\ref{sec:model}--\ref{sec:positive} prove the limit for Lipschitz tests
+and positive lower density. Section~\ref{sec:sphere} passes to strict balls, including
+the uniformity in their radii. All implicit constants may depend on the fixed data
+and on the compact sets explicitly under consideration.
+
+\section{A smooth estimate uniform in the degree}\label{sec:smooth}
+
+\subsection{Classical data for the full completion}
+
+Put $h=m+1=2d+1$ and
+\[
+ X_d(x)=\sum_{j=-d}^d e^{2ijx}=1+2\sum_{j=1}^d\cos(2jx)
+       =U_{2d}(\cos x).
+\]
+The sine quotient $\sin((2d+1)x)/\sin x$ is interpreted by continuity.
+The identity $X_0=1$ is purely trigonometric.
+
+Modularity and Newton--Thorne \cite[Theorem A and Corollary B]{NT} give the
+cuspidal lifts for the non-CM curve. We use the standard entire order-one
+completion and self-dual functional equation, as in
+\cite[\S3, (6.3) and Theorem 6.1]{Thorner}. With
+$\Gamma_{\R}(w)=\pi^{-w/2}\Gamma(w/2)$ and
+$\Gamma_{\C}(w)=\Gamma_{\R}(w)\Gamma_{\R}(w+1)$ this completion is
+\[
+ \Lambda_m(w)=N_m^{w/2}\Gamma_{\R}(w+(d\bmod 2))
+                 \prod_{j=1}^{d}\Gamma_{\C}(w+j)\,L_m(w),
+\]
+where the first shift is the residue of $d$ modulo two. The logarithmic derivative
+of the product preceding $L_m$ will be denoted by $A_m(w)$.
+
+Here are the uniform local details. At a finite place work with the unitarily
+normalized Weil--Deligne parameter, with symmetric power $(r_m,\mathcal N_m)$
+on $V_m$ and $W_p=(\ker\mathcal N_m)^{I_p}$. The exponent of $p$ in $N_m$ is
+\[
+ h-\dim W_p+\int_{0}^{\infty}\operatorname{codim}V_m^{I_p^u}\dd u
+\]
+in upper numbering, with the positive filtration used in the integral.
+The Weil representation of the original curve has finite inertia image. Its
+positive breaks give a fixed finite partition and the integrand is zero above
+the last break, for every symmetric power. Each codimension is at most $h$.
+There is no contribution away from $N_E$. In particular,
+\begin{equation}\label{eq:level}
+ \log N_m\ll_E h,
+\end{equation}
+including the wild terms at $2$ and $3$. For potentially good reduction, normalized
+Frobenius eigenvalues have modulus one after passing to a good extension and hence
+already before passage. In the potentially multiplicative case the monodromy kernel
+is the extreme line with normalized eigenvalue of modulus $p^{-m/2}$, before
+taking inertia invariants. This also gives the local bound at the removed places.
+See \cite{MartinWatkins,Thorner} for local descriptions. We use no squarefree
+level restriction or conjectural package of the type in \cite[Conjecture 1.1]{RT}.
+
+Write $u_m(n)=0$ off prime powers and let $u_m(p^r)$ be $1/r$ times the $r$th
+power sum of the normalized reciprocal roots. Thus $|u_m(p^r)|\le h/r$ and
+$u_m(p^r)=X_d(r\theta_p)/r$ at $p\notin S$. We have
+\[
+ -\frac{L_m'}{L_m}(w)=\sum_{n\ge2}u_m(n)(\log n)n^{-w}\quad(\Re w>1).
+\]
+This Euler identity is used only on its half-plane of absolute convergence.
+
+\subsection{A pole-free contour}
+
+Choose a smooth decreasing cutoff $\chi$ equal to one up to $1$ and zero from
+$2$ on, with $0\le\chi\le1$. Put $\psi(u)=\chi(u/2)-\chi(u)$, supported in
+$[1,4]$. For $P=2^k$, $k\ge0$, put $w_P(p)=\psi(p/P)$ and $L_P=\log(2P)$.
+The weights sum to one on primes, with partial sum through $P$ equal to
+$\chi(p/(2P))$.
+
+\begin{proposition}\label{prop:smooth}
+Uniformly for $s$ in any fixed bounded set, including $s=0$,
+\begin{equation}\label{eq:smooth}
+ \left|\sum_{p\notin S}w_P(p)X_d(\theta_p)p^{-s}\right|
+ \ll_E h\log(2h)\,L_P\,P^{1/2-\sg}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $D(w)=\Lambda_m'(w)/\Lambda_m(w)$. The Hadamard product gives, with
+zeros repeated,
+\begin{equation}\label{eq:had}
+ \Re D(2)=\sum_\rho\Re\frac1{2-\rho},\qquad
+ D(w)-D(2)=\sum_\rho\left(\frac1{w-\rho}-\frac1{2-\rho}\right).
+\end{equation}
+For the first identity one can center at $1/2$, remove the central power, and
+pair the remaining zeros at opposite displacements. The paired product converges
+by order one and the linear exponential disappears by the functional equation.
+The real parts converge absolutely since the zeros lie in a bounded vertical
+strip. The second identity is used off the zeros. There are infinitely many
+zeros for each degree, as a polynomial times the exponential of a linear
+function would contradict Stirling's formula on the positive ray.
+
+Use now the zero hypothesis, writing $\rho=1/2+i\gamma$.
+The Euler bound at $2$, \eqref{eq:level} and the real gamma logarithmic derivative
+estimate $|\Gamma_{\R}'/\Gamma_{\R}(z)|\ll\log(3+|z|)$ for $\Re z\ge1/2$
+give
+\[
+ \sum_\rho(1+\gamma^2)^{-1}\ll |D(2)|\ll_E h\log(2h).
+\]
+If $w=x+iv$ and $1/2+\delta\le x\le2$, $0<\delta\le1$, then
+$|2-\rho|\le |w-\rho|+|2-w|\ll(1+|v|)|w-\rho|/\delta$.
+Estimate each difference in \eqref{eq:had} with this inequality. Adding the bound
+for $A_m$ gives the convenient estimate
+\begin{equation}\label{eq:strip}
+ |A_m(w)-D(w)|\ll_E h\log(2h)\delta^{-1}(1+|v|)^3.
+\end{equation}
+
+For $P\ge2$ take the Mellin transform
+\[
+ K_{P,s}(w)=\int_1^4\frac{\psi(u)u^{w-s}}{\log(Pu)}\,\frac{\dd u}{u}.
+\]
+On $1/2\le x\le2$ its modulus is $O((1+|v|)^{-5})$, by five integrations
+by parts in $\log u$. Indeed all derivatives through order five of the amplitude
+are uniformly bounded and it is flat at the endpoints. At $P=1$ one can modify
+the denominator smoothly to be positive below $\log 2/2$ without changing any
+sample at an integer $n\ge2$. Equivalently, bound this first scale directly.
+By Mellin inversion and absolute convergence,
+\[
+ \sum_{n\ge2}u_m(n)\psi(n/P)n^{-s}
+    =\frac1{2\pi i}\int_{\Re w=2}(A_m(w)-D(w))P^{w-s}K_{P,s}(w)\dd w .
+\]
+Move to $x=1/2+(1+\log P)^{-1}$. There are no poles and the horizontal
+integrals tend to zero by \eqref{eq:strip}. Since $P^{x-1/2}\le\exp(1)$,
+the new integral satisfies the bound in \eqref{eq:smooth}. There are
+$O(\sqrt P\,L_P)$ powers of exponent at least two up to $4P$, by counting
+bases for each exponent, and at most $|S|$ excluded first powers. Their
+removal costs $O_E(h L_P P^{1/2-\sg})$.
+\end{proof}
+
+\paragraph{The branch.}
+For each $d\ge1$ sum the first powers in these smooth blocks. By
+\eqref{eq:smooth} this converges normally on $\sg>1/2$. The remaining powers
+converge absolutely and locally uniformly there by $|u_m(p^r)|\le h/r$.
+The resulting holomorphic function agrees with the Euler logarithm on $\sg>1$,
+hence is its unique continuation. Exponentiating gives $L_m^S$ by analytic
+continuation. In particular the same branch is used throughout each window and
+across every subtraction.
+
+\section{Angles and translated second moments}\label{sec:angular}
+
+We first pay for the singular amplitude at the two endpoints of the angle
+interval. The estimates are recorded for a full dyadic interval when useful.
+On such an interval a bounded number of adjacent smooth weights sum to one.
+Throughout, a sum with $w_P$ is over primes outside $S$ unless stated otherwise.
+
+\begin{lemma}\label{lem:spike}
+The number of $p\in\PS$ in $[P,4P]$ is $O_E(P^{3/4}L_P^2)$.
+\end{lemma}
+\begin{proof}
+Majorize the trace-zero indicator by
+$M^{-2}|\sum_{j=0}^{M-1}e^{4ij\theta}|^2$. The diagonal in the weighted prime
+sum costs $O(P/M)$. Each positive frequency is controlled by
+$2\cos(4r\theta)=X_{2r}(\theta)-X_{2r-1}(\theta)$.
+Thus \eqref{eq:smooth} at zero bounds the other terms together by
+$O_E(M\log(2M)L_P\sqrt P)$. Take $M=\lfloor P^{1/4}\rfloor$ and add the
+neighboring weights.
+\end{proof}
+
+\subsection{The angles closest to the endpoints}
+
+Put $\Delta_p=4p-a_p(E)^2=4p\sin^2\theta_p\ge1$.
+
+\begin{lemma}\label{lem:class}
+For $Y\ge1$ one has
+\begin{equation}\label{eq:small}
+ \sum_{\substack{p\in\PO\\ \Delta_p\le Y}}\log p\ll_E Y^{3/2}\log(2Y),
+ \qquad
+ \sum_{\substack{p\in\PO\\ \Delta_p\le Y}}\frac{\log p}{\sqrt{\Delta_p}}
+     \ll_E Y\log(2Y).
+\end{equation}
+Consequently the count with $P\le p\le4P$ is $O_E(Y^{3/2}\log(2Y)/L_P)$.
+The sum of $1/\sin\theta_p$ over these primes with $\Delta_p\ll P^{1/3}$ is
+$O_E(P^{5/6})$.
+\end{lemma}
+
+\begin{proof}
+Write $j(E)=u/v$ in lowest terms with $v>0$. At a good prime $p$, $p\nmid v$.
+Lift the reduction together with its Frobenius endomorphism by Deuring's lifting
+theorem \cite[Theorem 21.15]{Deu}. The lifted endomorphism has the same
+characteristic polynomial, by specialization on a prime-to-$p$ Tate module.
+It generates an order of discriminant $-\Delta_p$ inside the endomorphism
+order of the lift. Thus $\Delta_p=f^2 D$ for the index $f$ and the absolute
+discriminant $D$ of that order. In particular $p$ divides the integer
+\[
+ I_D=v^{h_D}H_{-D}(u/v)=\prod_{[a,b,c]}(u-vj(\tau_{a,b,c})),
+ \qquad \tau_{a,b,c}=\frac{-b+i\sqrt D}{2a},
+\]
+using one primitive reduced form per proper class and $h_D$ such classes.
+Here $H_{-D}$ is the integral class polynomial \cite[Theorem 20.12]{Class}.
+The integer is nonzero because $E$ has no complex multiplication. It is
+important to include the overorders.
+
+The Fourier expansion of $j$ at the cusp bounds $\log^+|j(\tau)|$ by
+$O(1+\im\tau)$ on the usual fundamental domain. Thus the logarithmic
+cost of each factor is at most $O_E(1+\sqrt D/a)$. All distinct primes under
+consideration divide the product of the $I_D$ for order discriminants $D\le Y$.
+For each reduced form we have $3a^2\le D$, $|b|\le a$ and
+$1\le c=(D+b^2)/(4a)\le Y/a$. Each triple determines $D$, so the sum over
+all discriminants counts each triple at most once. The total logarithmic cost is at most
+\[
+ \ll_E \sum_{a\le\sqrt{Y/3}}(2a+1)\frac{Y}{a}
+                     \left(1+\frac{\sqrt Y}{a}\right)
+ \ll_E Y^{3/2}\log(2Y).
+\]
+Apply this bound separately on $Y2^{-j-1}<\Delta_p\le Y2^{-j}$ and sum with
+the corresponding inverse square roots. This gives the second estimate, hence
+the last assertion by $1/\sin\theta_p=2\sqrt{p/\Delta_p}$.
+\end{proof}
+
+\subsection{A modulated positive majorant}
+
+For integers $M\ge1$ put
+\[
+ V_M(x)=\frac1M\left|\sum_{j=0}^{M-1}e^{2ijx}\right|^2
+       =\frac1M\sum_{j=0}^{M-1}X_j(x),
+ \qquad W_M(x)=V_M(x)^2/M.
+\]
+For $r\ge0$, $W_M(x)\cos(2rx)$ is a linear combination of $X_j$, $0\le j\le r+2M$,
+with sum of absolute coefficients at most one. Its constant coefficient in
+this basis has absolute value at most $1/M$ and vanishes for $r>2M$.
+Indeed, extend by $X_{-l}=-X_{l-1}$ for $l\ge1$. Then
+$2X_j\cos(2ux)=X_{j+u}+X_{j-u}$. For a fixed modulation $u\ge0$ of $V_M$,
+only $j=u,u-1$ can contribute to $X_0$, with the doubled term at $j=u=0$
+counted accordingly. The remaining factor $V_M/M$ averages the $M^2$ ordered
+differences of indices, replacing $r$ by $|r+i-j|$. This proves the claims.
+In particular for $M,r\le C P^{1/3}$,
+\begin{equation}\label{eq:modulated}
+ \abs{\sum_p w_P(p) W_M(\theta_p)\cos(2r\theta_p)}
+ \ll_{E,C} \frac{P}{M}\ind_{r\le2M}+(M+r)\sqrt P\,L_P^2 .
+\end{equation}
+The term in $X_0$ used just the trivial bound on the number of summands.
+
+Let $M_*=2^{\lfloor k/3\rfloor}$ and sum over powers of two $M\le M_*$. Then
+\begin{equation}\label{eq:cover}
+ \frac1{\sin x}\ll\sum_{M\le M_*}^{\mathrm{dyadic}} W_M(x)
+ \quad(0<x<\pi,\ 4M_*\sin x\ge1).
+\end{equation}
+Indeed $W_1=1$. If $\sin x\le1/2$, the largest available $M$ with
+$2M\sin x\le1$ has $M\sin x\ge1/4$. For $y=\min(x,\pi-x)$,
+$My\le\pi/4$ and the sine quotient in $W_M=M(\sin(Mx)/(M\sin x))^4$
+has modulus bounded below. The complementary angles have
+$\Delta_p\ll P^{1/3}$ on the block. Summing \eqref{eq:modulated} at $r=0$
+and using Lemma~\ref{lem:class} gives, after adding adjacent blocks,
+\begin{equation}\label{eq:mass}
+ \sum_{\substack{P\le p\le4P\\p\notin S}}\frac1{\sin\theta_p}\ll_E P,\qquad
+ \sum_{\substack{P\le p\le4P\\p\notin S}}\frac1{\sin^2\theta_p}\ll_E P^{3/2}.
+\end{equation}
+Here the terms $P^{5/6}L_P^2$ fit inside $O(P)$, trace zero has sine one
+and $\Delta_p\ge1$ gives the second bound from the first. We will need the
+first bound without a logarithmic loss.
+
+\subsection{A second positive kernel}
+
+\begin{proposition}\label{prop:second}
+Let $a\ge1$, $d_0\ge0$ be integers. For a positive integer $H'$ and
+$0\le\sigma_0\le\Re s$ one has
+\begin{align}
+ S_P(i,s)&=\sum_{p\in\PO}w_P(p)p^{-s}X_{d_0+2ai}(\theta_p),\notag\\
+ \frac1{H'}\sum_{0\le i<H'}|S_P(i,s)|^2
+ &\ll_{E,a} L_P^6
+   \left(\frac{P^{2-2\sigma_0}}{H'}+P^{5/3-2\sigma_0}\right).
+ \label{eq:second}
+\end{align}
+The constant is independent of the starting index and the imaginary part.
+\end{proposition}
+
+\begin{proof}
+Omit first the angles with $4M_*\sin\theta_p<1$. Their sum is
+$O_E(P^{5/6-\sigma_0})$ pointwise by Lemma~\ref{lem:class}. Divide the run into
+pieces of length $J=\min(H',M_*)$, allowing a shorter last piece. On resetting
+the origin in a piece, the remaining sum has the form
+\[
+ f(u)=\sum_\lambda c_\lambda e^{iu x_\lambda},
+ \qquad x_{p,\pm}=\pm4a\theta_p,\qquad
+ |c_{p,\pm}|\le\frac{w_P(p)P^{-\sigma_0}}{2\sin\theta_p}.
+\]
+Indeed $X_d(\theta)=\Re((1-i\cot\theta)e^{2id\theta})$. The possibly complex
+$p^{-s}$ multiplies both signs outside this real part. Absorb the translation
+in $c_\lambda$ and allow missing coefficients to be zero.
+
+For $J'\le J$, writing $D_L(x)=\sum_{j=0}^{L-1}e^{ijx}$ in this proof,
+\begin{align*}
+ J\sum_{u=0}^{J'-1}|f(u)|^2
+ &\le\sum_{i,j=0}^{2J-1}|f(i-j)|^2\\
+ &=\sum_{\lambda,\mu}\Re(c_\lambda\overline{c_\mu})
+                      |D_{2J}(x_\lambda-x_\mu)|^2 .
+\end{align*}
+Each kernel on the last line is nonnegative. We may therefore enlarge the
+coefficients to common nonnegative envelopes for the two signs and put back
+all missing primes outside $S$. By \eqref{eq:cover} we can take these envelopes
+to be a constant times $P^{-\sigma_0}w_P(p)\sum_M W_M(\theta_p)$.
+Reversing the expansion now pairs the signs into cosines with
+$r=2a|i-j|$ in \eqref{eq:modulated}.
+
+There are $O(L_P)$ scales. For a single $M$, each difference occurs at most
+$2J$ times, and only $O(\min(J,M))$ differences have a possible constant term.
+Consequently
+\[
+ \frac1{J^2}\sum_{i,j=0}^{2J-1}
+ \left|\sum_p w_P(p)W_M(\theta_p)\cos(4a(i-j)\theta_p)\right|^2
+ \ll_{E,a} \frac{P^2\min(J,M)}{JM^2}+P^{5/3}L_P^4.
+\]
+Sum over scales using Cauchy--Schwarz, and restore the factor $P^{-\sigma_0}$
+in each coefficient. This gives
+\[
+ \frac1J\sum_{u=0}^{J'-1}|f(u)|^2
+ \ll_{E,a} P^{-2\sigma_0} L_P^6(P^2/J+P^{5/3}).
+\]
+The total length charged
+is at most $H'+J$, and $1/J\ll1/H'+P^{-1/3}$. This proves \eqref{eq:second}.
+\end{proof}
+
+\paragraph{Balancing the length against the degree.}
+For $n=2l+e$ in the chosen window, $l$ runs consecutively over $H'=H/2+O(1)$
+integers. In any given component $d=a_jn+b_j\ll N$ and $d>0$ eventually.
+Write $\omega=1/(2+\beta)$, so
+\[
+ \sg_\beta=\tfrac12+\omega=1-\tfrac12\beta\omega\ge5/6.
+\]
+If $N\le P^\omega$, apply \eqref{eq:smooth} for bounded $s$ and remove
+the trace-zero terms by Lemma~\ref{lem:spike}, since $|X_d(\pi/2)|=1$.
+If $N>P^\omega$, then $H'\gg N^\beta>P^{\beta\omega}$ up to a constant, so use
+\eqref{eq:second}. In either case the root mean square on the run is
+\begin{equation}\label{eq:balanced}
+ \ll L_P^3 P^{\sg_\beta-\sigma_0}\qquad(\Re s\ge\sigma_0\ge0,\ |s|\le C).
+\end{equation}
+This comparison can be made separately at every scale, with no dependence of
+the constants on $N$ or $H$. With $\sigma_0>\sg_\beta$ the bounds in
+\eqref{eq:balanced} are summable over the dyadic scales.
+
+\section{Prime powers, drift and the boundary obstruction}\label{sec:drift}
+
+\begin{lemma}\label{lem:phase}
+The numbers $e^{4i\theta_p}$ for $p\in\PO$ are multiplicatively independent
+in every finite selection. At such a prime,
+\begin{equation}\label{eq:sin}
+ |\sin(2\theta_p)|^{-1}\ll\sqrt p,\qquad
+ |\sin(r\theta_p)|^{-1}\le2p^{r/2}\quad(r\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The algebraic integers $\pi_p=\sqrt p\,e^{i\theta_p}$ and $\bar\pi_p$ have sum
+$a_p(E)$ and product $p$. In a common number field choose a place over one
+selected $p$ and normalize $v(p)=1$. Both roots are integral, and their sum
+is a unit since $0<|a_p(E)|<p$. Their valuations are therefore $0,1$ in
+some order. Both roots at every other rational prime are units. Since
+$e^{4i\theta_p}=(\pi_p/\bar\pi_p)^2$, taking valuations kills the exponent
+of this prime in any relation. No disjointness of fields is needed.
+
+The quotient $(\pi_p^r-\bar\pi_p^r)/(\pi_p-\bar\pi_p)$ is an integer by the
+second-order recurrence with coefficients $a_p(E),-p$ and initial terms $0,1$.
+It is congruent to $a_p(E)^{r-1}$ modulo $p$ for $r\ge1$. Hence the nonzero
+numerator has modulus at least $\sqrt{\Delta_p}\ge1$, giving the general bound.
+For $r=2$ use $|\sin(2\theta_p)|=|a_p(E)|\sqrt{\Delta_p}/(2p)$ and
+$a_p(E)^2(4p-a_p(E)^2)\ge4p-1$.
+\end{proof}
+
+At trace zero one has $X_d(r\pi/2)=h$ for even $r$ and $(-1)^d$ for odd $r$.
+Thus $hB$ removes exactly the even powers there. Put
+\[
+ U(s)=\sum_{p\in\PS}\ \sum_{\substack{r\ge1\\r\ \mathrm{odd}}}
+                         \frac{p^{-rs}}r .
+\]
+This converges absolutely for $\sg>3/4$ by Lemma~\ref{lem:spike}. For $\sg>5/6$
+we have
+\begin{equation}\label{eq:expansion}
+ D_{2d}(s)=(-1)^d U(s)+
+ \sum_{P}^{\mathrm{dyadic}}\sum_{p\in\PO}w_P(p)X_d(\theta_p)p^{-s}
+ +\sum_{p\in\PO}\sum_{r\ge2}X_d(r\theta_p)\frac{p^{-rs}}r .
+\end{equation}
+For later use observe that whenever $\sigma_0>5/6$,
+\begin{equation}\label{eq:high}
+ \sum_{p\in\PO}\sum_{r\ge2}\frac{p^{-r\sigma_0}}{|\sin(r\theta_p)|}
+ \ll_{\sigma_0}\sum_{p\in\PO}
+     \left(p^{1/2-2\sigma_0}+p^{3(1/2-\sigma_0)}\right)<\infty .
+\end{equation}
+Indeed \eqref{eq:sin} gives a geometric tail from $r=3$. The absence of $1/r$
+in the majorant permits a differentiation in a phase variable.
+
+\begin{proof}[Proof of Theorem~\ref{thm:drift}]
+For the normalized limit take a compact subset of $\sg>1/2$ and choose
+$1/2<\sigma_0<1$ below all real parts. Work before centering. In the first
+powers divided by $h$, scales $P\le h$ cost $O(P^{3/2-\sigma_0}/h)$ each
+using $\sin\theta_p\gg P^{-1/2}$. The sum is $O(h^{1/2-\sigma_0})$.
+Scales $P>h$ cost $O(L_P^2 P^{1/2-\sigma_0})$ each by \eqref{eq:smooth}.
+Their sum tends to zero. For $r\ge2$ use the summable majorant
+$p^{-r\sigma_0}/r$ after division by $h$. At each ordinary prime and fixed $r$,
+$X_d(r\theta_p)/h\to0$ by Lemma~\ref{lem:phase}. At trace zero only the even
+powers survive. Their sum is $B$. This argument works throughout the asserted
+half-plane. Elkies \cite{Elkies} supplies a prime in $\PS$, since there are
+infinitely many supersingular primes. This is the sole use of that theorem.
+It gives strict positivity on the real ray and hence divergence there.
+
+For the other assertions it remains by \eqref{eq:expansion}--\eqref{eq:high}
+to deal with the ordinary first powers. On a compact with $\sg\ge1+\delta$,
+$\delta>0$, \eqref{eq:mass} gives $O(P^{-\delta})$ per scale uniformly in $d$.
+On $[u,v]$ set $l=(v-u)/2$ and use the norm-one linear functional
+\[
+ f\longmapsto \frac1{l^2}\int_0^l\int_0^l f(u+x+y)\dd x\dd y .
+\]
+Its Fourier multiplier at $\log p$ has modulus at most $4/(l\log p)^2$.
+Applied to $t\mapsto D_{2d}(1+it)$ it therefore costs $O_l(L_P^{-2})$ per
+first-power scale by \eqref{eq:mass}. The interchange follows from normal
+convergence for each fixed $d$. The same estimate follows by integrating twice
+against a smooth compactly supported test of integral one in the segment.
+As the functional fixes constants and the resulting values are uniformly bounded,
+a real constant larger than that bound by one gives the desired obstruction.
+\end{proof}
+
+\section{One phase per ordinary prime}\label{sec:model}
+
+\subsection{The observation space}
+
+Adjoin the reflected slots, writing $T^\pm=T\cup(-T)$, and use conjugate data
+at the reflected points. Our complex Banach space for one coordinate is
+\[
+ \cV=C(K,\C)\ \times\ \C^{T^\pm\times\{0,\dots,R\}}
+\]
+with the maximum norm. Write $[f]$ for restriction and jet evaluation. Reflection
+$f\mapsto f^*$ acts on functions by $f^*(s)=\overline{f(\bar s)}$ and on slots
+by conjugation and reversal of the ordinate. Its fixed space is real. Call a
+vector admissible if it is fixed and its first entry is the restriction of a
+holomorphic germ near $K$. There is no matching condition between this germ and
+the finite slots. Since $K$ and the slots are disjoint, local polynomials realize
+the slots on small separate disks. We use the maximum norm also on $\cV^{\cJ}$.
+In this notation $Y$ denotes the reflected target vector. For symmetric
+observations the error $\cD_Y$ is exactly the norm of the difference.
+
+Fix $\sg_\beta<\sigma_0<\min_{s\in K}\Re s$. Choose finitely many closed disks in
+$\Re s>\sigma_0$ whose concentric half-disks cover $K$ and all slot points.
+For functions holomorphic near these disks and any finite probability average
+$\E$ we have
+\begin{equation}\label{eq:rims}
+ \E\norm{([f_j])_j}^2\ll\sup_{j,z}\E|f_j(z)|^2
+\end{equation}
+with $z$ on the outer circles. Indeed Cauchy's formula on each circle bounds
+the square of each derivative up to order $R$ everywhere in the half-disk by a
+fixed multiple of the circle average of $|f_j|^2$. Sum over disks and components
+before averaging. This works as well for Haar averages of finite sums by
+integration. In particular the bound \eqref{eq:balanced} holds for the root
+mean square of the observation norm. Minkowski's inequality makes the tail
+from all $P\ge P_1$ bounded in this norm by
+\begin{equation}\label{eq:far}
+ C\sum_{P\ge P_1}^{\mathrm{dyadic}}L_P^3 P^{\sg_\beta-\sigma_0}=o(1)
+ \qquad(P_1\to\infty),
+\end{equation}
+uniformly on the parity runs in all sufficiently large windows.
+
+\subsection{Construction of the model}
+
+Give $\Omega=\T^{\PO}$ product Haar probability $\mu$, where $\T$ is the unit
+circle. Let $z_p$ be its coordinate variables. For $j=(a_j,b_j)$ set
+\[
+ c_{jr}(p)=(1-i\cot(r\theta_p))e^{2i(a_je+b_j)r\theta_p},\qquad
+ A_{jpr}(z)=\Re\big(c_{jr}(p) z_p^{ra_j}\big).
+\]
+Write $v_{jp}(z_p)= A_{jp1}(z)[p^{-s}]$ for the first harmonic.
+All components and all harmonics at $p$ use the same $z_p$. At the orbit
+$z_p=e^{4il\theta_p}$, $A_{jpr}$ is exactly $X_{a_j(2l+e)+b_j}(r\theta_p)$
+when the degree is defined. Consider the vector with entries
+\begin{equation}\label{eq:model}
+ \mathcal X_j(z)=(-1)^{a_je+b_j}[U]
+ +\sum_{p\in\PO}\sum_{r\ge2}\frac{A_{jpr}(z)}r[p^{-rs}]
+ +\sum_{P}^{\mathrm{dyadic}}\sum_{p\in\PO} w_P(p)v_{jp}(z_p).
+\end{equation}
+
+The higher harmonics converge absolutely and uniformly in $z$ by
+\eqref{eq:rims} and \eqref{eq:high}. Denote the vector of first terms at $p$
+by $v_p$ and its smooth block sum by $Z_P$. Each $A_{jp1}$ has mean zero since
+$a_j>0$. By independence across primes, \eqref{eq:rims} and \eqref{eq:mass},
+\begin{equation}\label{eq:energy}
+ \E_\mu\left\|\sum_{p\in I}b_p v_p\right\|^2
+ \ll\sum_{p\in I}\frac{p^{-2\sigma_0}}{\sin^2\theta_p},\qquad
+ \E_\mu\|Z_P\|^2\ll P^{3/2-2\sigma_0}
+\end{equation}
+for any finite $I\subset\PO$ and $|b_p|\le1$. Thus
+$\sum_P\E_\mu\|Z_P\|<\infty$. The series of blocks is absolutely convergent
+in norm almost surely, and the sum is integrable. Call that full measure
+measurable set $\Omega_0$. It is stable under changing finitely many coordinates,
+since each prime occurs in only finitely many blocks. Multiplying the finite approximations by $\ind_{\Omega_0}$ and passing
+to the limit gives a measurable version, zero off $\Omega_0$. Reflection symmetry
+is preserved.
+
+For differences extend the index set to
+$\cJ^+=\cJ\cup\{j^-=(a_j,b_j-1):j\in\cJ\}$, keeping a single copy of each pair.
+On this extended model put
+\[
+ \mathcal X^Q_j=\mathcal X_j-\mathcal X_{j^-}+2[B].
+\]
+Write $\mathcal X^D=\mathcal X$ on the original list. The two functions claimed
+in Section~\ref{sec:statements} are
+\begin{equation}\label{eq:formula}
+ F^A(x)=\tfrac12\,\mu\{z: \|\mathcal X^A(z)-Y\|<x\},\qquad A=D,Q.
+\end{equation}
+The sign and the factor in the affine correction follow from
+$Q_{2d}=D_{2d}-D_{2d-2}+2B$.
+
+\begin{proposition}\label{prop:lipschitz}
+For every bounded real Lipschitz function $\Phi$ on $\cV^{\cJ}$ and $A=D,Q$,
+uniformly over admissible $H$,
+\[
+ \frac1H\sum_{\substack{N\le n<N+H\\n\equiv e\ (2)}}
+       \Phi\big(([A_{m_j(n)}])_j\big)
+ \ \longrightarrow\ \tfrac12\int_\Omega\Phi(\mathcal X^A(z))\dd\mu(z).
+\]
+\end{proposition}
+
+\begin{proof}
+On any fixed finite torus of ordinary primes the orbit above is equidistributed
+on consecutive runs of $l$, uniformly in the starting point. In fact the average
+of a nonconstant character is bounded by $2/(H'|1-\xi|)$, where
+$\xi=\prod_p e^{4in_p\theta_p}\ne1$ by Lemma~\ref{lem:phase}. Approximate any
+continuous test uniformly by trigonometric polynomials using Stone--Weierstrass.
+
+For $D$, keep finitely many higher harmonics with uniformly small omitted
+norm by \eqref{eq:high}. Keep the first-power blocks below a fixed threshold.
+On the model side the discarded blocks are small in mean by \eqref{eq:energy}.
+On the orbit side they are small in mean by \eqref{eq:far}. These errors
+in the averages of $\Phi$ are multiplied by at most its Lipschitz constant.
+The two finite approximations are the same continuous cylinder function, one
+evaluated on the orbit. Apply the finite result and then let the truncation
+errors go to zero. The proportion $H'/H$ tends uniformly to $1/2$. For $Q$
+compose the test with the affine difference map on $\cJ^+$, whose Lipschitz
+constant is at most two.
+\end{proof}
+
+\section{Support with shared phases}\label{sec:support}
+
+\begin{proposition}\label{prop:convex}
+Fix a lower cutoff $p_*$ and the parity $e$. Set $q=1+2\max_j a_j$, and
+let $\mathcal U_q$ be the $q$th roots of unity. The closure of the set of
+finite sums
+\[
+ \sum_{p\in I} x_p,\quad I\subset\{p\in\PO:p\ge p_*\},\qquad
+ x_p\in\operatorname{conv}_{\R}\{v_p(z):z\in\mathcal U_q\}
+\]
+contains every admissible tuple.
+\end{proposition}
+
+\subsection{Separating the slopes}
+
+The zero vector belongs to each displayed convex hull by averaging over
+$\mathcal U_q$. The union of finite sums is therefore convex. If its closure
+misses an admissible tuple, real Hahn--Banach separation gives a bounded real
+linear functional $\lambda$ whose value there exceeds its supremum on the sums.
+The supremum is nonnegative and finite. Decompose $\lambda$ into coordinate
+functionals $\lambda_j$ and write
+\[
+ L'_j(x)=\lambda_j(x)-i\lambda_j(ix),\qquad
+ L_j(x)=\tfrac12(L'_j(x)+\overline{L'_j(x^*)}).
+\]
+Each $L_j$ is complex linear, bounded, and equals $\lambda_j$ on the fixed real
+space. In particular $l_j(p)=L_j([p^{-s}])$ is real. Let
+$M_p=\max_{z\in\mathcal U_q}\lambda(v_p(z))$. We have $M_p\ge0$ and
+$\sum_{p\in\PO}M_p<\infty$ by finite maximization, with finitely many earlier
+primes harmless.
+
+For any slope $a$ in the list take the Fourier coefficient at $a$ on the
+finite grid. The absolute value is at most $M_p$, since
+$M_p-\lambda(v_p(z))\ge0$ has mean $M_p$. The choice of $q$ separates all positive
+and negative modes. We get
+\[
+ \left|\frac{1-i\cot\theta_p}{2}e^{2iae\theta_p}
+       \sum_{j:a_j=a}e^{2ib_j\theta_p}l_j(p)\right|\le M_p.
+\]
+The prefactor has modulus at least $1/2$. For each $i$ in this slope class,
+rotate by $e^{-2ib_i\theta_p}$ inside the sum and take the real part. Thus
+\begin{equation}\label{eq:rows}
+ R_i(p)=\sum_{j:a_j=a_i}
+       \cos(2(b_j-b_i)\theta_p)l_j(p),\qquad
+ \sum_{p\in\PO}|R_i(p)|<\infty .
+\end{equation}
+We cannot extract the individual lags by treating phases at the same prime
+as independent.
+
+It follows that
+\[
+ T_i(z)=\sum_{p\in\PO}R_i(p)(\log p)p^{-z}
+\]
+is holomorphic on $\Re z>0$ and satisfies
+\begin{equation}\label{eq:quiet}
+ \lim_{u\downarrow0}u T_i(u-it)=0\qquad(t\in\R).
+\end{equation}
+Indeed $u\log p\,p^{-u}$ is bounded uniformly in $u>0,p$ and tends to zero
+at each prime.
+
+\subsection{The matrix from the prime sums}
+
+Write $Z(w)=-\zeta'(w)/\zeta(w)$, regarded as meromorphic, and put
+$\gamma_l=\ind_{l=0}-\tfrac12\ind_{|l|=1}$. For each integer $l$ we have
+\begin{equation}\label{eq:column}
+ \sum_{p\in\PO}\cos(2l\theta_p)(\log p)p^{-w}=\gamma_l Z(w)+H_l(w)
+ \quad(\Re w>1),
+\end{equation}
+where $H_l$ is holomorphic for $\Re w>3/4$. For $l=0$ subtract from $Z$ all
+higher prime powers, the first powers at $S$ and those at $\PS$.
+The latter deletion is holomorphic by Lemma~\ref{lem:spike}. For $l\ne0$ use
+$2\cos(2l\theta)=X_{|l|}(\theta)-X_{|l|-1}(\theta)$. For any positive index
+the analogous series with $X_d$ is the negative logarithmic derivative of
+$L_{2d}$ with the same subtractions using its local coefficients. Its continuation
+to $\Re w>3/4$ is regular by the even-degree hypothesis, the Euler bounds and
+Lemma~\ref{lem:spike}. Only $|l|=1$ leaves a term in $X_0$.
+
+Let
+\[
+ G_{ij}=\ind_{a_j=a_i}\gamma_{b_j-b_i},\qquad L=\sum_j G_{ij}L_j
+\]
+for a fixed row $i$. For $\Re z>1$ we may evaluate \eqref{eq:column} at $s+z$,
+take observations and apply the functionals. The interchange follows from
+absolute convergence on a neighborhood of the observation sets. Thus
+\begin{equation}\label{eq:signal}
+ T_i(z)=L([Z(s+z)])+
+        \sum_{j:a_j=a_i}L_j([H_{b_j-b_i}(s+z)]) .
+\end{equation}
+The last sum is analytic near every point of $\Re z\ge0$. Indeed on a small
+parameter disk the functions of $s$ are holomorphic on a common neighborhood
+of $K$ and of the slots, so Cauchy's formula gives norm-convergent Taylor series
+also after taking the derivatives in the observations. Subtract that sum from
+$T_i$. We have obtained a function $T$ analytic on $\Re z>0$, satisfying
+\eqref{eq:quiet}, and agreeing with $L([Z(s+z)])$ for $\Re z>1$.
+
+\subsection{Continuation across the reflected rectangle}
+
+We show that $L$ vanishes on every vector with holomorphic interior germ and
+arbitrary slots. Write $L=L_K+L_T$ for its two parts, and set
+\[
+ C(z)=L_K\big((s+z-1)^{-1}\big),\qquad z\notin 1-K.
+\]
+The slot contribution
+$J(z)=L_T((Z^{(\nu)}(1+it+z))_{t\in T^\pm,\,0\le\nu\le R})$
+is holomorphic on $\Re z>0$. Subtract it for the moment. If $h_K$ is the
+half-height of $K$, take
+\[
+ \mathcal R=\{z:0<\Re z<2,\ |\im z|<h_K+1\}.
+\]
+In a neighborhood of $K+\overline{\mathcal R}$ we can write
+\[
+ Z(w)=\frac1{w-1}-\sum_{\rho\in\mathcal Z}\frac{n_\rho}{w-\rho}+Z_0(w)
+\]
+with $Z_0$ holomorphic. Here $\mathcal Z$ consists of finitely many distinct
+zeros with multiplicities $n_\rho$, by compactness and meromorphy. One can first
+enlarge the compact slightly within $\Re w>3/4$. By the Euler product and the
+classical zero-free line, each $\Re\rho<1$. Subtract $L_K(Z_0(s+z))$ from
+$T(z)-J(z)$ to obtain a holomorphic function $H$ on $\mathcal R$. On its part
+with $\Re z>1$ we have
+\begin{equation}\label{eq:continue}
+ C(z)=H(z)+\sum_{\rho\in\mathcal Z}n_\rho C(z+1-\rho).
+\end{equation}
+
+Choose $\delta>0$ smaller than all $1-\Re\rho$ in this finite list, or take
+$\delta=1$ for the empty list. Suppose $C$ has extended, agreeing with the
+original transform, to
+$(\C\setminus(1-K))\cup\{\Re z>c\}$ for $0<c\le1$. This holds at $c=1$.
+The right side of \eqref{eq:continue} is now analytic on
+$\mathcal R\cap\{\Re z>c-\delta\}$, even if a translated point leaves
+$\mathcal R$. It agrees with the original transform wherever the latter
+is defined in this truncation. Indeed that part is connected, since the removed
+rectangle has space above and below and a passage to its right. Agreement
+follows from the identity theorem starting at $\Re z>1$. Agreement also holds
+on the previously extended part by the same theorem on the right truncation.
+Gluing therefore replaces $c$ by $c-\delta$, since all of $1-K$ lies inside
+$\mathcal R$. Finitely many steps give an entire continuation. We used a
+positive gap for one finite list of zeros. No zero-free strip uniform in the
+height, or critical-line assertion about zeta, enters the argument.
+
+\subsection{Removing the germ and then the jets}
+
+For any $g$ holomorphic near $K$ consider $C_g(z)=L_K(g(s)/(s+z-1))$.
+Near $1-K$ it extends as
+\[
+ L_K\left(\frac{g(s)-g(1-z)}{s-(1-z)}\right)+g(1-z)C(z).
+\]
+The divided difference has a removable diagonal, jointly continuous and
+holomorphic in the parameter by the local power series of $g$. Compactness
+again gives holomorphy in the uniform norm. Hence $C_g$ is entire, and
+$C_g(z)\to0$ at infinity. Liouville gives $C_g=0$, and
+$z C_g(z)\to L_K(g)$ shows $L_K(g)=0$.
+
+It follows first on $\Re z>1$ and then on $\Re z>0$ that $T(z)=J(z)$.
+If a slot weight of $L_T$ is nonzero, choose one of highest order $\nu$, at
+$t_0$. At $z=u-it_0$ the contribution of this weight to $u^{\nu+1}J(z)$ tends to
+$(-1)^\nu\nu!$ times the weight. All lower orders at $t_0$ disappear and the
+other ordinates are regular by the zero-free line. This contradicts
+\eqref{eq:quiet}, also for $\nu=0$.
+
+Finally $G$ is invertible. In each slope class, extend a vector of values on
+the lags by zero to all integers. The Hermitian form of the block is
+$\frac12\sum_{b\in\Z}|x_b-x_{b-1}|^2$, which is positive for a nonzero
+finitely supported vector. Equivalently the averaging equation at a leftmost
+maximum of the modulus rules out any nonzero kernel vector. Gaps between lags
+cause no difficulty. Applying invertibility to the rows on each test vector
+shows that every $L_j$ vanishes there. Hence $\lambda$ vanishes on the
+admissible tuple, contradicting strict separation. This proves
+Proposition~\ref{prop:convex}.
+
+\section{Positive lower density in every window}\label{sec:positive}
+
+We give a direct proof that is independent of continuity of the limiting
+distribution. The issue is that the probability of successful approximation
+on an initial set of primes can be very small. An estimate for the full tail
+by itself need not be small relative to that probability.
+
+\subsection{Rounding the first block of primes}
+
+Fix $\delta>0$ with $5\delta<\eps$. Choose a finite list of ordinary pairs
+$(p,r)$, $r\ge2$, so that all omitted higher terms have total norm at most
+$\delta$, uniformly in phases, by \eqref{eq:high}. Take $p_*$ larger than the
+primes on that list. Increase $p_*$ until
+\begin{equation}\label{eq:smallcost}
+ C_0\sum_{\substack{p\in\PO\\p\ge p_*}}
+                   p^{-2\sigma_0}/\sin^2\theta_p<\delta^2/2,
+\end{equation}
+using \eqref{eq:mass}. Take $C_0$ large enough for both \eqref{eq:energy}
+and the rounding estimate below. Fix arbitrary initial phases at the ordinary
+primes below $p_*$. Subtract from $Y$ the signed $[U]$ terms, the retained
+higher harmonics, and all first powers below $p_*$ evaluated there. This leaves
+an admissible tuple.
+
+Apply Proposition~\ref{prop:convex} with error $<\delta/2$ to this residual.
+For some $P_0>p_*$ the approximating sum consists of barycentres of
+$v_p$ on $\mathcal U_q$ for $p_*\le p<P_0$, $p\in\PO$. Give the omitted primes
+the uniform grid law with barycentre zero. Independently select a point from
+each of the resulting finite probability laws. For each component and each
+outer circle point the expected squared error from the sum of barycentres is
+a sum of variances, at most the sum of the squared bounds
+$p^{-2\sigma_0}/\sin^2\theta_p$. By \eqref{eq:rims} the expected squared norm
+is bounded by the left side of \eqref{eq:smallcost}. Thus some selection has
+error $<\delta$. The resulting finite vector, including the already fixed terms,
+is within $2\delta$ of $Y$. This holds throughout an open box in the torus of
+ordinary primes below $P_0$. Fix a continuous minorant $0\le f\le1$ of its
+indicator with Haar integral $\eta>0$. Both $P_0$ and $\eta$ are now fixed.
+
+\subsection{The second cutoff}
+
+Only now choose $2^b>2P_0$ so large that the square of the bound in
+\eqref{eq:far} for $P_1=2^b$ is less than $\eta\delta^2/8$. The finite part of
+the remaining first powers is
+\[
+ W(z)=\sum_{\substack{p\in\PO\\P_0\le p<2^{b+1}}}
+                 \chi(p/2^b)v_p(z_p).
+\]
+In fact the sum of the dyadic weights for $P<2^b$ equals $\chi(p/2^b)$
+and is one below $P_0$. The coordinates of $W$ are disjoint from those of $f$.
+By \eqref{eq:energy} and \eqref{eq:smallcost},
+\[
+ \int f(z)\left(1-\delta^{-2}\|W(z)\|^2\right)\dd\mu(z)\ge\eta/2 .
+\]
+The integrand is continuous, depends on finitely many coordinates and is bounded
+above by the indicator of a successful initial box with $\|W\|<\delta$.
+Finite equidistribution therefore gives at least $\eta/4$ of each sufficiently
+long run satisfying these two conditions. The required length can depend on $b$.
+
+The far blocks on the orbit may involve primes already present in $W$.
+Apply Markov's inequality to their squared norm over the \emph{whole} run.
+By the choice of $b$, a proportion at most $\eta/8$ has norm at least $\delta$.
+On the remaining successful indices the total error is less than
+$2\delta+\delta+\delta+\delta$. Multiplying the lower bound $\eta/8$ by
+$H'/H$ proves the positive lower density for $D$. In particular the order
+of the two truncations does not require a quantitative equidistribution theorem.
+
+\subsection{Lifting the difference targets}
+
+For $Q$, on each slope define target increments $Y_{(a,b)}-2[B]$ at the listed
+lags and zero elsewhere. Choose a starting value zero below all these lags
+and take cumulative sums along the integer line. Restrict the resulting
+admissible vectors $Y'_j$ to $\cJ^+$. Then
+\[
+ Y'_j-Y'_{j^-}+2[B]=Y_j\qquad (j\in\cJ).
+\]
+Two adjacent prescribed differences can use the same intermediate value
+without any conflict. Approximation to $Y'$ with tolerance $\eps/2$ therefore
+gives the strict tolerance $\eps$ for the original $Q$ targets. All predecessors
+have positive half-degree for large $N$. This proves positive lower density
+for $Q$ with the same parity and window restrictions.
+
+\section{No atoms at any radius}\label{sec:sphere}
+
+Lipschitz convergence alone gives a law for balls at continuity radii. A possible
+atom here concerns a supremum over a continuum of points. In particular it
+would not suffice to check that each individual point evaluation has a density.
+We give a separate argument using a rotation of infinitely many coordinates.
+
+\subsection{Two elementary facts about Haar measure}
+
+If $S_1\subset\Omega$ is measurable and of positive measure then
+$S_1\cap g^{-1}S_1$ has positive measure for all $g$ in a neighborhood of the
+identity. Indeed choose a compact $C\subset S_1$ of positive measure and an
+open $O\supset C$ with $\mu(O)<2\mu(C)$. For $g$ sufficiently close to the
+identity, $gC\subset O$ by compactness. Then $C$ and $gC$ overlap in positive
+measure. In the product topology the neighborhood contains every rotation
+fixing some finite set of coordinates.
+
+Denote by $g_{p,u}$ the rotation by $e^{iu}$ at the single coordinate $p$.
+Almost every $z\in S_1$ has returns $g_{p,u}z\in S_1$ along both a positive
+and a negative sequence of $u$ tending to zero, for every $p\in\PO$. To see
+this, fix $p$ and a sign. The measurable subset of $S_1$ with no return for
+any $u$ of that sign and size $1/n$, $n\ge n_0$, is null. Otherwise the
+overlap assertion applied to that very subset would give a return. Take the
+countable union of the exceptions. Write $S_2$ for the resulting full measure
+subset of $S_1$ with all these returns.
+
+\subsection{A prime divergence test}
+
+For $t\ge0$ and $|w|=1$, with $w$ real if $t=0$, put
+\[
+ P_{t,w}(p)=|\Re(wp^{-it})|,\qquad
+ V_{t,w}(p)=\bar w+w p^{-2it}=2p^{-it}\Re(wp^{-it}).
+\]
+For any two such choices,
+\begin{equation}\label{eq:diverge}
+ \sum_{p\in\PO}\frac{P_{t,w}(p)P_{t',w'}(p)}p=\infty .
+\end{equation}
+Indeed \eqref{eq:column} for $l=0$ gives, by the simple pole and the zero-free
+line,
+\[
+ \lim_{u\downarrow0}u\sum_{p\in\PO}\frac{\log p}{p^{1+u+i y}}=\ind_{y=0}
+ \qquad(y\in\R).
+\]
+Multiply the summands at $y=0$ by $V_{t,w}(p)V_{t',w'}(p)$.
+The four frequencies are $0,2t,2t',2t+2t'$. Since $t,t'\ge0$ the resulting
+limit is
+\[
+ \big(\bar w+w\ind_{t=0}\big)\big(\bar w'+w'\ind_{t'=0}\big)\ne0 .
+\]
+If \eqref{eq:diverge} failed, dominated convergence using
+$u(\log p)p^{-u}\ll1$ would give zero.
+
+\subsection{A supporting evaluation and a quarter turn}
+
+\begin{proposition}\label{prop:diffuse}
+For $A=D,Q$ and any reflected target $Y$, the law of the distance has no
+atoms. In particular, $\mu\{\|\mathcal X^A-Y\|=x\}=0$ for every $x\ge0$.
+\end{proposition}
+\begin{proof}
+A finite union reduces matters to one output coordinate $j$, of slope $a$.
+Write $V(z)=\mathcal X^A_j(z)-Y_j$. On changing $z_p$ to $e^{iu}z_p$,
+the first-power contribution to the change of $V$ is
+\begin{equation}\label{eq:increment}
+ \big(\Re(e^{iau}b_p)-\Re b_p\big)[p^{-s}],\qquad b_p=c(p)z_p^a .
+\end{equation}
+For $D$ one has $c(p)=c_{j1}(p)$ of modulus $1/\sin\theta_p$. For $Q$ one has
+$c(p)=c_{j1}(p)(1-e^{-2i\theta_p})$ of modulus two. In either case
+$|b_p|\ge1$. The remaining change has norm at most $|u|D_p$ with
+\begin{equation}\label{eq:penalty}
+ D_p=C\sum_{r\ge2}\frac{p^{-r\sigma_0}}{|\sin(r\theta_p)|},
+ \qquad \sum_{p\in\PO} D_p<\infty .
+\end{equation}
+Indeed $|e^{irau}-1|\le ra|u|$ cancels the divisor $r$ in \eqref{eq:model},
+and \eqref{eq:rims} and \eqref{eq:high} apply. These identities for the change
+hold throughout $\Omega_0$.
+
+Suppose the measurable set $S_1=\{z\in\Omega_0:\|V(z)\|=x\}$ has positive
+measure. At any $z\in S_2$ choose a maximizing observation. It is evaluation
+at $s_*=\sigma_*+it$ in $K$ with $\nu=0$, or a slot of order $\nu$ with
+$\sigma_*=1$. In either case $\sigma_*\le1$. Choose a unit $w$ so that the
+real functional
+\[
+ L(v)=\Re(w\cdot\text{the chosen observation of }v)
+\]
+has $L(V(z))=x$. For a zero observation take $w=1$. Reflection allows $t\ge0$
+by conjugating the observation and $w$, and $w$ is real at a real point.
+The functional has norm at most one.
+
+At any return along the $p$ coordinate the change in $L(V)$ is nonpositive.
+Use \eqref{eq:increment}--\eqref{eq:penalty} and the positive and negative
+sequences of returns. Taking the derivative of the scalar first term at zero
+gives
+\[
+ a|\im b_p|\,|L([p^{-s}])|\le D_p.
+\]
+Here $|L([p^{-s}])|=(\log p)^\nu p^{-\sigma_*} P_{t,w}(p)$.
+As $p\ge5$, we have obtained, simultaneously at all ordinary primes,
+\begin{equation}\label{eq:site}
+ \frac{P_{t,w}(p)}p\,|\im b_p|\le D_p.
+\end{equation}
+
+Apply the overlap assertion to $S_2$ and a rotation which fixes a sufficiently
+large finite set and multiplies every other coordinate by $e^{i\pi/(2a)}$.
+Obtain $z,z'$ in $S_2$ related by this rotation. We use only that both points
+belong to $\Omega_0$, without assuming its invariance under infinite changes.
+Off the finite set $b'_p=ib_p$. The maximizing observation at $z'$ may be
+different, giving $(t',w')$ in \eqref{eq:site} with $|\Re b_p|$ in place of
+$|\im b_p|$. Multiply each inequality by the other projection, at most one,
+and add. Since $|\Re b_p|+|\im b_p|\ge1$, the series in \eqref{eq:diverge}
+is finite, a contradiction.
+\end{proof}
+
+\subsection{All radii and quantiles}
+
+\begin{proof}[Completion of the proofs of Theorem~\ref{thm:main} and
+Corollaries~\ref{cor:raw}--\ref{cor:quant}]
+The limit in \eqref{eq:formula} is continuous by Proposition~\ref{prop:diffuse}
+and tends to $1/2$ at infinity by almost sure finiteness.
+For fixed $x$ bound the indicator of $r<x$ from below and above by
+\[
+ \min(1,\max(0,k(x-r)+c)),\qquad c=0,\ 1,
+\]
+respectively. With $r$ the norm error these are bounded Lipschitz tests.
+Apply Proposition~\ref{prop:lipschitz} and then dominated convergence as
+$k\to\infty$. The two limits agree by the null sphere assertion. Thus for each
+$x$ the convergence is uniform over $H$.
+
+For a given positive mesh error, take a finite interval from zero to a radius
+where the limit is within that error of $1/2$. Partition it so that the
+oscillation of the limit on each subinterval is at most the mesh error. Uniform
+convergence at these finitely many endpoints and monotonicity give the assertion
+throughout. Above the last radius use $H'/H=1/2+O(1/H)$ as the upper bound,
+and below zero both functions vanish. This proves \eqref{eq:unif}, and implies
+convergence also for the infimum over lengths.
+
+For $0\le x<y$, add the real constant $(x+y)/2$ to every interior target
+and leave every slot unchanged. This is admissible and has distance $(x+y)/2$
+from $Y$. By Section~\ref{sec:positive}, a ball about this new target of radius
+$(y-x)/4$ captures a positive lower proportion. It lies strictly between radii
+$x$ and $y$ about $Y$. Hence the limiting function is strictly increasing on
+the nonnegative ray, for both families. The intermediate value theorem gives
+the unique positive quantile and strict inequalities on its two sides. Uniform
+convergence gives the empirical brackets.
+\end{proof}
+
+\section{Scope of the formal verification}\label{sec:formal}
+
+The accompanying Lean 4.24.0 development proves implications for explicit
+data. We describe the interpretation so that the conditional step and the
+classical input can be checked separately. In the \code{Degree} namespace,
+\code{Curve} supplies the conductor, integral traces and angles of the fixed
+curve. For the half-index $d$, \code{dim d} equals $2d+1$.
+The only conjectural proposition is \code{P3} on the completion indexed by
+$d>0$. The equivalence with quantification over positive even $m$ and the
+change of variable are \code{Article.zero_statement} and \code{Article.zero_shift}.
+
+The input \code{ClassicalData} specifies the fixed ramification intervals,
+local coefficient conditions, the gamma logarithmic derivative and its
+growth, the holomorphic completions, the Euler identity on the right and
+the two order-one identities \eqref{eq:had} with zeros. The classical
+interpretation is given in Section~\ref{sec:smooth}. In \code{CM.Points}
+use the reduced representatives and numerator factors in
+Lemma~\ref{lem:class}, with the empty product for unused discriminants.
+The lifting condition records the index $f$ and prime divisibility. The proposition
+\code{HasSpike} supplies a single supersingular prime outside $S$ only for
+positivity and real divergence. The mathematical identifications of these
+inputs with elliptic curves, automorphic completions and class polynomials
+are external to the formalization.
+
+The smooth contour estimate, both angular counts, translated second moments,
+support and probability arguments are derived within the development.
+The theorem \code{mellin} discharges the intermediate Mellin condition by
+Fourier inversion in logarithmic coordinates, using a smooth transition for
+$\chi$ and the modified denominator at the first scale. The zero-free line for zeta
+comes from Mathlib. The code specifies $\ell_{2d}$ by its Euler germ and
+holomorphic uniqueness. Two implementation details affect normalization. The Haar space in Lean
+includes unused coordinates indexed by the other natural numbers. Projection
+onto any finite set of ordinary primes has exactly the Haar law used above.
+The code takes a run of $\lfloor H/2\rfloor$ indices and accounts separately for
+at most one extra parity match. The uniform convergence in \eqref{eq:unif}
+is encoded by eventual simultaneous bounds at every allowed length and real
+radius. The table
+lists the public entries under \code{Degree.Article} in \code{Conventions.lean}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}p{.39\linewidth}p{.56\linewidth}@{}}
+\hline
+\textbf{Mathematical statement}&\textbf{Lean declaration}\\
+\hline
+Local conventions and branch & \code{omitted}, \code{degrees}, \code{branch}\\
+Events and full divisor $H$ & \code{event}, \code{normalization}\\
+Theorem~\ref{thm:main} & \code{joint}, \code{joint_frequency}\\
+Corollary~\ref{cor:raw} & \code{differences}, \code{difference_frequency}\\
+Corollary~\ref{cor:quant} & \code{quantiles}\\
+Theorem~\ref{thm:drift} & \code{drift_law}, \code{divergence}, \code{vertical}, \code{right}\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Disclosure.}
+This AI-collaborative preprint has not been peer reviewed. The separate kernel
+check concerns the formal implications from the stated data. It does not certify
+the input manuscript \cite{P3} or the identification of those data with the
+classical objects.
+
+\begin{thebibliography}{LMMU}
+\small\raggedright
+\setlength{\itemsep}{3pt plus .4pt}
+
+\bibitem[An]{Andersson}
+J.~Andersson, \emph{Voronin universality on the abscissa of absolute convergence},
+\arx{2008.04268v1}.
+
+\bibitem[El]{Elkies}
+N.~D. Elkies, \emph{Supersingular primes for elliptic curves over real number
+fields}, \href{https://www.numdam.org/item/CM_1989__72_2_165_0/}{Compositio
+Math. \textbf{72} (1989), 165--172}.
+
+\bibitem[Ko]{Kowalski}
+E.~Kowalski, \emph{Bagchi's theorem for families of automorphic forms},
+\arx{1702.05610v1}.
+
+\bibitem[La]{Lamzouri}
+Y.~Lamzouri, \emph{Distribution of values of $L$-functions at the edge of the
+critical strip}, Theorem 2, \arx{0810.2292v4}.
+
+\bibitem[LW]{LauWu}
+Y.-K.~Lau and J.~Wu,
+\href{https://hkumath.hku.hk/~yklau/p/32.pdf}{\emph{Extreme values of symmetric
+power $L$-functions at 1}}, Theorem 1.1.
+
+\bibitem[LMMU]{LMMU}
+P.~Lebacque, K.~Matsumoto, M.~Mine and Y.~Umegaki,
+\emph{On the value-distribution of the logarithms of symmetric power
+$L$-functions in the level aspect}, \arx{2209.11918v2}.
+
+\bibitem[LiW]{LiWu}
+H.-Z.~Li and J.~Wu, \emph{The universality of symmetric power $L$-functions
+and their Rankin--Selberg $L$-functions}, \arx{math/0609207v1} (2006).
+
+\bibitem[MW]{MartinWatkins}
+P.~Martin and M.~Watkins, \emph{Symmetric powers of elliptic curve $L$-functions},
+\arx{math/0604095v2}.
+
+\bibitem[MU16]{MU16}
+K.~Matsumoto and Y.~Umegaki, \emph{On the value-distribution of the difference
+between logarithms of two symmetric power $L$-functions}, \arx{1603.07436v1} (2016).
+
+\bibitem[MU18]{MU18}
+K.~Matsumoto and Y.~Umegaki, \emph{On the value-distribution of symmetric power
+$L$-functions}, \arx{1808.05749v1} (2018).
+
+\bibitem[NT]{NT}
+J.~Newton and J.~A. Thorne, \emph{Symmetric power functoriality for holomorphic
+modular forms, II}, \arx{2009.07180v2}.
+
+\bibitem[P3]{P3}
+OpenAI, \emph{The Riemann hypothesis for elliptic curves over $\Q$ and their
+symmetric powers}, preprint, 19 December 2026.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L275-L321}{Theorem 1.2 and normalization, source lines 275--321}.
+Git blob \code{12fe1d7513ec9d97d2b1977f44b4a49fa674d521}.
+
+\bibitem[Pa]{Pankowski}
+\L.~Pa\'nkowski, \emph{A qualitative criterion for joint universality in the
+Selberg class}, \arx{2612.22186v1}.
+
+\bibitem[RT]{RT}
+J.~Rouse and J.~Thorner, \emph{The explicit Sato--Tate conjecture and densities
+pertaining to Lehmer-type questions}, \arx{1305.5283v4}.
+
+\bibitem[Su20]{Class}
+A.~V. Sutherland, \emph{The Hilbert class polynomial},
+\href{https://math.mit.edu/classes/18.783/2023/LectureNotes20.pdf}{MIT 18.783,
+Lecture 20 (2023)}, Theorem 20.12.
+
+\bibitem[Su21]{Deu}
+A.~V. Sutherland, \emph{Ring class fields and the CM method},
+\href{https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec21.pdf}{MIT 18.783, Lecture 21 (2025)}, Theorem 21.15 (Deuring lifting).
+
+\bibitem[Th]{Thorner}
+J.~Thorner, \emph{Effective forms of the Sato--Tate conjecture},
+\arx{2002.10450v5}.
+
+\bibitem[Xi]{Xiao}
+X.~Xiao, \emph{Distribution of values of symmetric power $L$-functions at the
+edge of the critical strip}, \arx{1508.00111v1}.
+\end{thebibliography}
+\end{document}
